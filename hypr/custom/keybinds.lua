@@ -32,3 +32,6 @@ hl.unbind("SUPER + SUPER_L")
 hl.unbind("SUPER + SUPER_R")
 hl.bind("SUPER_L", hl.dsp.global("quickshell:searchToggleRelease"), { release = true, description = "Shell: Toggle search" })
 hl.bind("SUPER_R", hl.dsp.global("quickshell:searchToggleRelease"), { release = true })
+
+hl.unbind("SUPER + W")
+hl.bind("SUPER + W", hl.dsp.exec_cmd("helium-browser"), { description = "App: Browser" })

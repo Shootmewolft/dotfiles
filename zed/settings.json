@@ -14,6 +14,11 @@
   "cli_default_open_behavior": "existing_window",
   "icon_theme": "Symbols Icon Theme",
   "agent": {
+    "commit_message_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-6.2-sol",
+      "enable_thinking": false
+    },
     "favorite_models": [
       {
         "provider": "openai-subscribed",

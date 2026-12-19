@@ -99,3 +99,9 @@ palette = 12=#a3d4d5
 palette = 13=#ffaeea
 palette = 14=#7fb4ca
 palette = 15=#f3f6f9
+
+# BEGIN herdr-agent-usage font
+font-codepoint-map = U+E1A0-U+E1B6="Herdr Agent Icons Max"
+font-codepoint-map = U+E1C0-U+E1C5="Herdr Agent Icons Max"
+font-codepoint-map = U+E1B7-U+E1B7="Herdr Agent MiMo"
+# END herdr-agent-usage font

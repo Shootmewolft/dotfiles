@@ -12,6 +12,8 @@ auto_switch = false
 [theme.custom]
 # Let kitty's background opacity and Hyprland's blur show through, like Neovim.
 panel_bg = "reset"
+# Subtle Kanagawa slate tone for active pane borders instead of bright blue.
+accent = "#54546d"
 
 [terminal]
 # New panes, tabs and workspaces start in the directory of the pane they come from.
@@ -26,8 +28,8 @@ prefix = "ctrl+a"
 # Free in kitty and in this Hyprland setup (it only uses ctrl+alt+r/t/delete).
 # The prefix versions keep working.
 focus_pane_left = ["prefix+h", "ctrl+alt+h"]
-focus_pane_down = ["prefix+j", "ctrl+alt+j"]
-focus_pane_up = ["prefix+k", "ctrl+alt+k"]
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
 focus_pane_right = ["prefix+l", "ctrl+alt+l"]
 previous_tab = ["prefix+p", "ctrl+alt+["]
 next_tab = ["prefix+n", "ctrl+alt+]"]
@@ -40,11 +42,13 @@ zoom = ["prefix+z", "ctrl+alt+z"]
 last_pane = "prefix+semicolon"
 
 # Agents: walk the sidebar and jump straight to agent N.
-previous_agent = "prefix+alt+k"
-next_agent = "prefix+alt+j"
+previous_agent = ["prefix+alt+k", "ctrl+alt+k"]
+next_agent = ["prefix+alt+j", "ctrl+alt+j"]
 focus_agent = "prefix+alt+1..9"
 
-# Workspaces: jump straight to workspace N.
+# Workspaces: cycle with ctrl+alt+shift+k/j or jump straight to workspace N.
+previous_workspace = "ctrl+alt+shift+k"
+next_workspace = "ctrl+alt+shift+j"
 switch_workspace = "prefix+shift+1..9"
 
 # --- Plugins ---------------------------------------------------------------
@@ -113,6 +117,24 @@ command = "lazygit"
 width = "90%"
 height = "90%"
 
+[[keys.command]]
+key = "prefix+shift+r"
+type = "plugin_action"
+command = "herdr-agent-usage.refresh"
+description = "refresh all agent quotas"
+
+[[keys.command]]
+key = "prefix+shift+q"
+type = "plugin_action"
+command = "herdr-agent-usage.open-settings"
+description = "open agent quota settings"
+
+[[keys.command]]
+key = "prefix+shift+o"
+type = "plugin_action"
+command = "herdr-agent-usage.toggle-agent-order"
+description = "toggle agent order: quota / tabs"
+
 [ui]
 # Wider sidebar (defaults: 26, max 36) so agent conversation titles fit.
 sidebar_width = 34
@@ -122,7 +144,10 @@ status_indicators = "symbols"
 # Agent panel as an attention queue: blocked agents first.
 agent_panel_sort = "priority"
 # Show which agent runs in each split pane.
-show_agent_labels_on_pane_borders = true
+show_agent_labels_on_pane_borders = false
+# Tmux-style internal splitter only, without an outer frame around splits.
+pane_outer_borders = false
+pane_gaps = false
 # More room for panes when a workspace has a single tab.
 hide_tab_bar_when_single_tab = true
 # Create tabs right away with a generated name (rename later with prefix+shift+t).
@@ -138,18 +163,27 @@ tab_bar_right_separator = " · "
 # (Claude Code and others set it to the conversation topic), then where it lives.
 [ui.sidebar.agents]
 rows = [
-  ["state_icon", "agent", "state_text"],
+  [
+    { token = "$badge_icon", fg = "#e9e9f0", bold = false, dim = false, rules = [{ contains = "⁠", fg = "#94e2d5" }, { contains = "⁡", fg = "#f9e2af" }, { contains = "⁢", fg = "#f38ba8" }] },
+    { token = "$badge_model", fg = "#e9e9f0", bold = true, dim = false },
+    "state_text",
+  ],
   ["terminal_title_stripped"],
-  ["workspace", "tab"],
+  [{ token = "$badge_dir", fg = "#c8c093", bold = false, dim = false }, { token = "$badge_effort", fg = "#7e9cd8", bold = false, dim = false, rules = [{ contains = "xhigh", fg = "#e46876" }, { contains = "max", fg = "#e46876" }, { contains = "high", fg = "#ffa066" }, { contains = "medium", fg = "#e6c384" }, { contains = "low", fg = "#98bb6c" }, { contains = "minimal", fg = "#98bb6c" }] }],
 ]
+row_gap = 0
 
-# Space rows: name, branch and git status, then what the active tab is doing
-# ($topic is reported by the Auto Title plugin).
+# Space rows: compact single row with project icons (colored by status) and Kanagawa palette.
 [ui.sidebar.spaces]
 rows = [
-  ["state_icon", "workspace", "branch", "git_status"],
-  [{ token = "$topic", bold = true, dim = false }],
+  [
+    { token = "$space_icon", fg = "#7e9cd8", bold = false, dim = false, rules = [{ contains = "⁠", fg = "#94e2d5" }, { contains = "⁡", fg = "#f9e2af" }, { contains = "⁢", fg = "#f38ba8" }] },
+    { token = "workspace", fg = "#e9e9f0", bold = true, dim = false },
+    { token = "branch", fg = "#7fb4ca", bold = false, dim = false },
+    { token = "git_status", fg = "#e6c384", bold = false, dim = false },
+  ],
 ]
+row_gap = 0
 
 [ui.toast]
 # In-app toasts when an agent in another workspace finishes or needs input.

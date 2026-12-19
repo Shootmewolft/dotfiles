@@ -109,3 +109,7 @@ if [ -f '/home/shoot/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/shoot
 # Default terminal editor
 export EDITOR=nvim
 export VISUAL=nvim
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/shoot/.local/bin:$PATH"
