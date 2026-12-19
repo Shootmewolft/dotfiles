@@ -1,0 +1,30 @@
+id = "herdr-agent-badges"
+name = "Herdr Agent Badges"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Clean brand icons, model names (without provider prefix), and effort levels for Herdr agent sidebar rows."
+platforms = ["macos", "linux"]
+
+[[startup]]
+command = ["sh", "-c", "exec python3 \"$HERDR_PLUGIN_ROOT/herdr-agent-badges.py\" sync"]
+
+[[actions]]
+id = "refresh"
+title = "Refresh agent badges"
+command = ["sh", "-c", "exec python3 \"$HERDR_PLUGIN_ROOT/herdr-agent-badges.py\" sync"]
+
+[[events]]
+on = "pane.agent_detected"
+command = ["sh", "-c", "exec python3 \"$HERDR_PLUGIN_ROOT/herdr-agent-badges.py\" sync"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["sh", "-c", "exec python3 \"$HERDR_PLUGIN_ROOT/herdr-agent-badges.py\" sync"]
+
+[[events]]
+on = "pane.focused"
+command = ["sh", "-c", "exec python3 \"$HERDR_PLUGIN_ROOT/herdr-agent-badges.py\" sync"]
+
+[[events]]
+on = "workspace.focused"
+command = ["sh", "-c", "exec python3 \"$HERDR_PLUGIN_ROOT/herdr-agent-badges.py\" sync"]
