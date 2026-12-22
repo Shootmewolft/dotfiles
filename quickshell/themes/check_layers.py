@@ -18,7 +18,7 @@ def audit(path, label):
     # colLayer0Base only mixes in primary when extraBackgroundTint is on
     # (Appearance.qml:114). With it off the base is the background verbatim.
     cfg  = json.load(open(os.path.expanduser(
-        '~/.config/illogical-impulse/config.json')))['appearance']
+        '~/.config/desktop-shell/config.json')))['appearance']
     tint = cfg.get('extraBackgroundTint', True)
     l0b  = mix(bg, prim, 0.99) if tint else bg
     alpha = 1 - cfg['transparency']['backgroundTransparency']

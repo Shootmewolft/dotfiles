@@ -28,7 +28,7 @@ and a single colour palette shared by every tool.
 |---|---|
 | [`hypr`](hypr) | Hyprland in Lua: keybinds, window rules, monitors, idle and lock screen |
 | [`quickshell`](quickshell) | Bar, launcher, sidebars and overlays |
-| [`illogical-impulse`](illogical-impulse) | Settings for the desktop shell |
+| [`desktop-shell`](desktop-shell) | Settings for the desktop shell |
 | [`matugen`](matugen) | Templates that push the palette into every themed app |
 | [`sddm`](sddm) | Login screen |
 | [`gtk-3.0`](gtk-3.0) · [`gtk-4.0`](gtk-4.0) · [`fontconfig`](fontconfig) | Toolkit theme and font rendering |
@@ -102,10 +102,6 @@ ln -s "$PWD/starship/starship.toml" ~/.config/starship.toml
 - **The repo is the source of truth.** Live configs are symlinks into it, so every change shows up in `git status`.
 - **No secrets.** Files that hold tokens, passwords or personal data stay local and are never tracked.
 - **Notes live next to the config.** A folder with a non-obvious decision has its own `README.md`.
-
-## Credits
-
-The desktop shell builds on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (illogical-impulse), customised from there.
 
 ---
 

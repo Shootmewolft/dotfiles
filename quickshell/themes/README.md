@@ -50,7 +50,7 @@ theming is off.
 ## Adaptive theming is off — keep it that way
 
 Three switches had to be off for hand-authored themes to survive. All live in
-`illogical-impulse/config.json`:
+`desktop-shell/config.json`:
 
 - `appearance.wallpaperTheming.enableAppsAndShell: false` — the big one.
   `scripts/colors/switchwall.sh:290` returns early on it, so **matugen never
@@ -155,14 +155,8 @@ Zed carries opacity inside the colour, as the last two hex digits: `0.85` is
 `#00000000` must stay untouched - that transparency is what the compositor
 blurs.
 
-## Upstream files patched locally
+## Wallpaper file picker
 
-`ii/scripts/colors/switchwall.sh` is an illogical-impulse file, not ours. Its
-wallpaper prompt hardcoded `kdialog`, which opens KDE's file dialog on this GTK
-desktop. It now prefers `zenity` and falls back to `kdialog` when zenity is
-missing. An upstream dots update will overwrite this - re-apply the patch if the
-KDE dialog comes back.
-
-Related: `hypr/custom/env.lua` sets `QT_QPA_PLATFORMTHEME=gtk3`, overriding the
-base config's `kde`. That is what stops Qt apps - `hyprland-share-picker`, the
-screen-share window - from rendering in Breeze.
+`desktop-shell/scripts/colors/switchwall.sh` prefers `zenity` for the wallpaper
+prompt, because `kdialog` opens KDE's file dialog on this GTK desktop. It falls
+back to `kdialog` when zenity is missing.

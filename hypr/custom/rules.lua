@@ -13,3 +13,5 @@ hl.window_rule({ match = { class = "^(dev.zed.Zed)$" }, no_blur = false })
 -- margin, so a small transparency tweak would silently kill the blur on every
 -- sidebar and popover. Widen the margin; this file loads after the base rules.
 hl.layer_rule({ match = { namespace = "quickshell:.*" }, ignore_alpha = 0.6 })
+
+hl.layer_rule({ match = { namespace = "quickshell:bar" }, ignore_alpha = 0.3 })
