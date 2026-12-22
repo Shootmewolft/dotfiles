@@ -15,7 +15,8 @@ needed) to apply it.
 
 ## What it does
 
-1. Installs IosevkaTerm Nerd Font **system-wide** (`/usr/share/fonts`) — the
+0. Downloads the theme if it is missing.
+1. Unless the `ttf-iosevkaterm-nerd` package is installed, installs IosevkaTerm Nerd Font **system-wide** (`/usr/share/fonts`) — the
    font is currently only in `~/.local/share/fonts`, which SDDM's own user
    (`sddm`, home `/var/lib/sddm`) can't see. Without this the greeter falls
    back to a generic font.

@@ -1,0 +1,9 @@
+click==8.2.1
+loguru==0.7.3
+materialyoucolor==2.0.10
+numpy==2.2.2
+opencv-contrib-python==4.12.0.88
+pillow==11.1.0
+pycairo==1.28.0
+pygobject==3.52.3
+tqdm==4.67.1

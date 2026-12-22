@@ -1,0 +1,1 @@
+EARLYOOM_ARGS="-m 5 -s 10 -r 3600 --avoid '(^|/)(Hyprland|qs|sddm|Xorg|Xwayland|pipewire|wireplumber|kitty|ghostty|systemd)$' --prefer '(^|/)(java|spotify|electron|code|brave|helium|zen|firefox|chrome)$'"

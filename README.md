@@ -76,25 +76,34 @@ Font: **IosevkaTerm Nerd Font**.
 
 ## Install
 
-There is no install script, on purpose. Each folder is linked into place by hand, so you can take one app without taking the whole desktop.
+On a fresh Arch install, with a normal user that can use `sudo`:
 
 ```bash
+sudo pacman -S --needed git
 git clone https://github.com/Shootmewolft/dotfiles.git ~/dev/config/dotfiles
 cd ~/dev/config/dotfiles
 
-# most apps: link the folder into ~/.config
-ln -s "$PWD/nvim"    ~/.config/nvim
-ln -s "$PWD/ghostty" ~/.config/ghostty
-ln -s "$PWD/hypr"    ~/.config/hypr
+./install.sh --dry-run   # print every change without making it
+./install.sh             # desktop only
+./install.sh --apps      # desktop plus my personal apps
+```
 
-# a few live in the home directory or as a single file
-ln -s "$PWD/zsh/.zshrc"             ~/.zshrc
-ln -s "$PWD/git/.gitconfig"         ~/.gitconfig
-ln -s "$PWD/starship/starship.toml" ~/.config/starship.toml
+It installs the packages, links the configs, and sets up fonts, zsh, the login screen and system services. It is safe to run again. Anything it replaces in your home directory is moved to `~/.local/state/dotfiles-backup`.
+
+| Edit this | To change |
+|---|---|
+| [`install/packages`](install/packages) | Packages, split into desktop and personal apps |
+| [`install/links.txt`](install/links.txt) | Which files are linked, and where |
+| [`install/etc`](install/etc) | System settings copied to `/etc` |
+
+To take a single app instead, link its folder by hand:
+
+```bash
+ln -s "$PWD/nvim" ~/.config/nvim
 ```
 
 > [!WARNING]
-> Back up your current config before linking. These files are tuned for my machine: monitor layout, paths and keybinds will need adjusting on yours.
+> These files are tuned for my machine. Set your screens in `hypr/monitors.lua`, and install the GPU driver and CPU microcode yourself. If your user is not `shoot`, the installer lists the files with paths to change.
 
 ## Conventions
 

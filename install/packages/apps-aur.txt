@@ -1,0 +1,12 @@
+android-studio
+burpsuite
+handy-bin
+helium-browser-bin
+lazysql-bin
+spotifast-bin
+sqlit
+supabase-bin
+termirs-bin
+termius
+zapfast-bin
+zen-browser-bin

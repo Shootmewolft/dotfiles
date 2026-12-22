@@ -1,0 +1,10 @@
+apple_cursor
+herdr-bin
+hypr-share-picker-bin
+mpvpaper
+otf-space-grotesk
+qt6-avif-image-plugin
+ttf-readex-pro
+ttf-rubik-vf
+ttf-twemoji
+wlogout
