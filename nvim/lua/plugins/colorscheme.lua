@@ -31,6 +31,12 @@ return {
       overrides = function(colors)
         local theme = colors.theme
         return {
+          RenderMarkdownH1 = { fg = theme.syn.keyword, bold = true },
+          RenderMarkdownH2 = { fg = theme.syn.fun, bold = true },
+          RenderMarkdownH3 = { fg = theme.syn.string, bold = true },
+          RenderMarkdownH4 = { fg = theme.syn.type, bold = true },
+          RenderMarkdownH5 = { fg = theme.syn.constant, bold = true },
+          RenderMarkdownH6 = { fg = theme.syn.special1, bold = true },
           LineNr = { bg = "none" },
           CursorLineNr = { bg = "none" },
           SignColumn = { bg = "none" },
